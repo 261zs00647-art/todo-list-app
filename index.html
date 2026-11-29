@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToDoリスト</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <p class="eyebrow">MY DAILY PLANNER</p>
+      <h1>ToDoリスト</h1>
+      <p class="subtitle">今日やることを、ひとつずつ。</p>
+    </header>
+
+    <section class="composer" aria-label="タスクの追加">
+      <label class="sr-only" for="taskInput">新しいタスク</label>
+      <input id="taskInput" type="text" maxlength="100" placeholder="やることを入力してください">
+      <button id="addButton" type="button">追加する</button>
+    </section>
+
+    <section class="list-panel">
+      <div class="list-heading">
+        <h2>やることリスト</h2>
+        <span id="taskCount" class="count">0件</span>
+      </div>
+
+      <nav class="filters" aria-label="タスクの表示切り替え">
+        <button class="filter active" data-filter="all" type="button">すべて</button>
+        <button class="filter" data-filter="active" type="button">未完了</button>
+        <button class="filter" data-filter="completed" type="button">完了</button>
+      </nav>
+
+      <ul id="taskList" class="task-list"></ul>
+      <p id="emptyMessage" class="empty-message">タスクはまだありません。上の入力欄から追加してみましょう！</p>
+    </section>
+
+    <footer>
+      <span>ブラウザに自動保存されます</span>
+      <button id="clearCompleted" class="clear-button" type="button">完了したタスクを削除</button>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
